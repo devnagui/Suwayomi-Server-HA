@@ -2,8 +2,8 @@
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble AS builder
 
 ARG SOURCE_REF=4081b05f02456ec099c85127dfa5253e968d48a7
-ARG WEBUI_REF=r3604
-ARG WEBUI_SHA256=b51621a82ee69656e27e5fd0397ea47fea440bfaed855fff0d290c090f3c8bd5
+ARG WEBUI_REF=r3605
+ARG WEBUI_SHA256=efe939c11148fa16331ef683873be13c001bcc51093c551578c4655cd161d08f
 ARG WEBUI_MIN_SERVER=2388
 RUN apt-get update && apt-get install -y --no-install-recommends git python3 \
     && rm -rf /var/lib/apt/lists/*
@@ -31,8 +31,8 @@ RUN python3 /source/build_source.py /source /output "$WEBUI_REF" "$WEBUI_SHA256"
 
 FROM eclipse-temurin:25-jre-noble
 ARG SOURCE_REF=4081b05f02456ec099c85127dfa5253e968d48a7
-ARG WEBUI_REF=r3604
-ARG BUILD_VERSION=0.1.15
+ARG WEBUI_REF=r3605
+ARG BUILD_VERSION=0.1.16
 ARG BUILD_ARCH=amd64
 LABEL org.opencontainers.image.source="https://github.com/devnagui/Suwayomi-Server-HA" \
     org.opencontainers.image.licenses="MPL-2.0" \
