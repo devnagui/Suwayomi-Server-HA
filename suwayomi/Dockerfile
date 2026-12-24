@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble AS builder
 
-ARG SOURCE_REF=4081b05f02456ec099c85127dfa5253e968d48a7
+ARG SOURCE_REF=c10e0a66367bf4053de972d4f55dfeaa27f5ac41
 ARG WEBUI_REF=r3616
 ARG WEBUI_SHA256=15cebaa263674eb1d547b7e6ac4353ccf2e6d589b6fd5db976cd475245b3ebc5
 ARG WEBUI_MIN_SERVER=2388
@@ -30,9 +30,9 @@ RUN --mount=type=cache,target=/root/.gradle \
 RUN python3 /source/build_source.py /source /output "$WEBUI_REF" "$WEBUI_SHA256"
 
 FROM eclipse-temurin:25-jre-noble
-ARG SOURCE_REF=4081b05f02456ec099c85127dfa5253e968d48a7
+ARG SOURCE_REF=c10e0a66367bf4053de972d4f55dfeaa27f5ac41
 ARG WEBUI_REF=r3616
-ARG BUILD_VERSION=0.1.18
+ARG BUILD_VERSION=0.1.19
 ARG BUILD_ARCH=amd64
 LABEL org.opencontainers.image.source="https://github.com/devnagui/Suwayomi-Server-HA" \
     org.opencontainers.image.licenses="MPL-2.0" \
