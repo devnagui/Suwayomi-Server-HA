@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.20
+
+- Automatically repackage [upstream Suwayomi server 5e35b798c085](https://github.com/Suwayomi/Suwayomi-Server/commit/5e35b798c08547df74faa56e717eb557100d3595) with verified compatible WebUI r3622.
+- Publish only after amd64 and ARM64 build, ingress/API/browser and USB library-persistence tests pass.
+
 ## 0.1.19
 
 - Automatically repackage [upstream Suwayomi server c10e0a66367b](https://github.com/Suwayomi/Suwayomi-Server/commit/c10e0a66367bf4053de972d4f55dfeaa27f5ac41) with verified compatible WebUI r3616.

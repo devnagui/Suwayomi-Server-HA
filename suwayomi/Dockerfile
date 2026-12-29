@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk-noble AS builder
 
-ARG SOURCE_REF=c10e0a66367bf4053de972d4f55dfeaa27f5ac41
-ARG WEBUI_REF=r3616
-ARG WEBUI_SHA256=15cebaa263674eb1d547b7e6ac4353ccf2e6d589b6fd5db976cd475245b3ebc5
+ARG SOURCE_REF=5e35b798c08547df74faa56e717eb557100d3595
+ARG WEBUI_REF=r3622
+ARG WEBUI_SHA256=354cfb66e4b2027cbedecd6f33b126387d92880c8cb652194974551216af8ff3
 ARG WEBUI_MIN_SERVER=2388
 RUN apt-get update && apt-get install -y --no-install-recommends git python3 \
     && rm -rf /var/lib/apt/lists/*
@@ -30,9 +30,9 @@ RUN --mount=type=cache,target=/root/.gradle \
 RUN python3 /source/build_source.py /source /output "$WEBUI_REF" "$WEBUI_SHA256"
 
 FROM eclipse-temurin:25-jre-noble
-ARG SOURCE_REF=c10e0a66367bf4053de972d4f55dfeaa27f5ac41
-ARG WEBUI_REF=r3616
-ARG BUILD_VERSION=0.1.19
+ARG SOURCE_REF=5e35b798c08547df74faa56e717eb557100d3595
+ARG WEBUI_REF=r3622
+ARG BUILD_VERSION=0.1.20
 ARG BUILD_ARCH=amd64
 LABEL org.opencontainers.image.source="https://github.com/devnagui/Suwayomi-Server-HA" \
     org.opencontainers.image.licenses="MPL-2.0" \
